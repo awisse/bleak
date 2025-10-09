@@ -57,6 +57,12 @@ class AdvertisementData(NamedTuple):
     .. versionadded:: 0.19
     """
 
+    appearance: Optional[int]
+    """
+    The Appearance Sub-category value:
+    https://bitbucket.org/bluetooth-SIG/public/src/main/assigned_numbers/core/appearance_values.yaml
+    """
+
     platform_data: tuple[Any, ...]
     """
     Tuple of platform specific data.
@@ -76,6 +82,8 @@ class AdvertisementData(NamedTuple):
             kwargs.append(f"service_uuids={repr(self.service_uuids)}")
         if self.tx_power is not None:
             kwargs.append(f"tx_power={repr(self.tx_power)}")
+        if self.appearance:
+            kwargs.append(f"appearance={self.appearance:#0X}")
         kwargs.append(f"rssi={repr(self.rssi)}")
         return f"AdvertisementData({', '.join(kwargs)})"
 

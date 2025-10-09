@@ -207,6 +207,9 @@ class BleakScannerBlueZDBus(BaseBleakScanner):
         # Get tx power data
         tx_power = props.get("TxPower")
 
+        # Get appearance value
+        appearance = props.get("Appearance")
+
         # Pack the advertisement data
         advertisement_data = AdvertisementData(
             local_name=_local_name,
@@ -214,6 +217,7 @@ class BleakScannerBlueZDBus(BaseBleakScanner):
             service_data=_service_data,
             service_uuids=_service_uuids,
             tx_power=tx_power,
+            appearance=appearance,
             rssi=props.get("RSSI", -127),
             platform_data=(path, props),
         )
